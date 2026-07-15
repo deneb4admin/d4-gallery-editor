@@ -4,8 +4,8 @@ import { getGallery } from "./data";
  * Server component rendering a responsive image grid for a named gallery.
  * Embed on any page: <Gallery slug="main" />
  */
-export default function Gallery({ slug }: { slug: string }) {
-  const images = getGallery(slug);
+export default async function Gallery({ slug }: { slug: string }) {
+  const images = await getGallery(slug);
 
   if (images.length === 0) {
     return (

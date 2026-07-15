@@ -2,22 +2,22 @@
 import { readCollection, writeCollection } from "@/lib/cms/data-store";
 import type { Galleries, GalleryImage } from "./types";
 
-export function getGalleries(): Galleries {
+export function getGalleries(): Promise<Galleries> {
   return readCollection<Galleries>("galleries", {});
 }
 
-export function getGallery(slug: string): GalleryImage[] {
-  return getGalleries()[slug] ?? [];
+export async function getGallery(slug: string): Promise<GalleryImage[]> {
+  return (await getGalleries())[slug] ?? [];
 }
 
-export function saveGallery(slug: string, images: GalleryImage[]): void {
-  const all = getGalleries();
+export async function saveGallery(slug: string, images: GalleryImage[]): Promise<void> {
+  const all = await getGalleries();
   all[slug] = images;
-  writeCollection("galleries", all);
+  await writeCollection("galleries", all);
 }
 
-export function deleteGallery(slug: string): void {
-  const all = getGalleries();
+export async function deleteGallery(slug: string): Promise<void> {
+  const all = await getGalleries();
   delete all[slug];
-  writeCollection("galleries", all);
+  await writeCollection("galleries", all);
 }
